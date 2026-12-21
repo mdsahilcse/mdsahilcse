@@ -10,9 +10,9 @@ import xml.etree.ElementTree as ET
 
 LOGIN = "mdsahilcse"
 OUT = Path("_site")
-COLORS = ["#62ede0", "#a4a1ff", "#ffad79", "#ff83ac", "#7cbfff", "#ffda84"]
-INK = "#f6f6ff"
-MUTED = "#b7c7ed"
+COLORS = ["#8ff6be", "#ffd47a", "#ff9460", "#74dcd6", "#bbde83", "#eca6b0"]
+INK = "#f4fff4"
+MUTED = "#bad8ca"
 MONO = "SFMono-Regular,Consolas,'Liberation Mono',monospace"
 QUERY = """
 query ($login: String!, $cursor: String) {
@@ -76,18 +76,22 @@ def panel(title, height, body):
 <title>{escape(title)}</title>
 <defs>
  <linearGradient id="night" x2="1" y2="1">
-  <stop stop-color="#0a102b"/><stop offset=".65" stop-color="#151d41"/>
-  <stop offset="1" stop-color="#101630"/>
+  <stop stop-color="#081f20"/><stop offset=".65" stop-color="#102f2a"/>
+  <stop offset="1" stop-color="#0a2422"/>
  </linearGradient>
- <linearGradient id="jet"><stop stop-color="#fd838f" stop-opacity="0"/>
-  <stop offset="1" stop-color="#ffd584"/></linearGradient>
+ <radialGradient id="glow">
+  <stop stop-color="#fff8b2"/><stop offset=".32" stop-color="#ffd47a" stop-opacity=".55"/>
+  <stop offset="1" stop-color="#ffd47a" stop-opacity="0"/>
+ </radialGradient>
 </defs>
 <style>
 svg{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}}
-@keyframes twinkle{{50%{{opacity:.54}}}}
+@keyframes twinkle{{50%{{opacity:.74}}}}
 @keyframes draw{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
-@keyframes thrust{{to{{transform:scaleX(.62)}}}}
-@keyframes bars{{to{{transform:scaleY(.32)}}}}
+@keyframes flutter{{to{{transform:scaleY(.38)}}}}
+@keyframes pulse{{to{{opacity:.6;transform:scale(.73)}}}}
+@keyframes glint{{0%,60%,100%{{opacity:0}}80%{{opacity:1}}}}
+@keyframes sprout{{to{{transform:rotate(6deg)}}}}
 @media(prefers-reduced-motion:reduce){{*{{animation:none!important}} .fly{{display:none}}}}
 </style>
 <rect width="1200" height="{height}" rx="24" fill="url(#night)"/>
@@ -96,13 +100,13 @@ svg{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}}
 
 
 def contribution_map(weeks):
-    # Each column is one week. The rocket tracks the busiest weekday in each column.
+    # Each column is one week. The firefly tracks its busiest day.
     grid = []
     step = 1110 / len(weeks)
     size = round(step - 4, 2)
     palette = dict(zip(("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE",
                         "THIRD_QUARTILE", "FOURTH_QUARTILE"),
-                       ("#263357", "#44788d", "#33baba", "#61e7d4", "#ffe298")))
+                       ("#23463c", "#37775c", "#58b389", "#8ff6be", "#ffd47a")))
     last_month = -4
     frames = []
     for i, week in enumerate(weeks):
@@ -116,7 +120,7 @@ def contribution_map(weeks):
             count = day["contributionCount"]
             y = 254 + day["weekday"] * 21
             effect = f' style="animation:twinkle 4s ease-in-out -{i%13*.3:.1f}s infinite"' if count else ""
-            grid.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="4" '
+            grid.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="2" '
                         f'fill="{palette[day["contributionLevel"]]}"{effect}>'
                         f'<title>{d} · {count}</title></rect>\n')
         peak = max(days, key=lambda d: d["contributionCount"])
@@ -126,17 +130,34 @@ def contribution_map(weeks):
             row = [3, 4, 5, 5, 4, 3, 2, 1, 1, 2][i % 10]
         frames.append(f'{(i+1)*100/(len(weeks)+1):.3f}%{{transform:translate({x+8:.2f}px,{262+21*row}px)}}')
     grid.append('<style>@keyframes flight{0%{transform:translate(-42px,325px)}'
-                + "".join(frames) + '100%{transform:translate(1290px,325px)}}'
+                + "".join(frames) + '100%{transform:translate(1250px,325px)}}'
                 '.fly{animation:flight 18s linear infinite}</style>')
-    grid.append("""<g class="fly" transform="translate(-100 0)">
-    <g style="animation:thrust .23s steps(3) infinite alternate">
-      <path fill="url(#jet)" d="M-112 -3H-30V-7H-11V7H-30V3H-112Z"/>
-      <path fill="#fff3b0" d="M-35 -2H-14V2H-35Z"/>
-    </g>
-    <path fill="#ff796c" d="M-14 -5V-15H-6V-12H-2V-8H15V8H-2V12H-6V15H-14V5Z"/>
-    <path fill="#f9fbff" d="M-15 -7H13V-4H18V4H13V7H-15Z"/>
-    <path fill="#5481e9" d="M-18 -7H-13V7H-18ZM1 -5H9V4H1Z"/>
-    <path fill="#75fff6" d="M1 -5H6V0H1Z"/>
+    # Delays make the sparks follow the same turns as the firefly.
+    for i in range(1, 9):
+        r = 3 if i < 4 else 2 if i < 7 else 1
+        grid.append(f'<g class="fly" transform="translate(-100 0)" '
+                    f'style="animation-delay:{-6+i*.17:.2f}s">'
+                    f'<rect x="{-9-r}" y="{3-r}" width="{2*r}" height="{2*r}" '
+                    f'fill="#ffd47a" opacity="{1-i*.09:.2f}"/></g>')
+    grid.append("""<g class="fly" transform="translate(-100 0)" style="animation-delay:-6s">
+      <g transform="translate(-9 3)">
+        <circle r="37" fill="url(#glow)" style="animation:pulse .85s ease-in-out infinite alternate"/>
+      </g>
+      <g fill="#081f20" shape-rendering="crispEdges">
+        <path d="M-18 0h3v-3h12v-3h6v-3h3v-3h3v3h3v-3h3v3h-3v3h3v3h3v9h-3v3H-3v3h-12V9h-3Z"/>
+        <path fill="#ffd47a" d="M-15 0h9v9h-9v-3h-3V3h3Z"/>
+        <path fill="#fffdda" d="M-15 0h6v6h-6ZM9 0h3v3H9Z"/>
+        <path fill="#ff9460" d="M-3 0h3v6h-3Z"/>
+        <g style="animation:flutter .115s steps(3) infinite alternate">
+          <path fill="#74dcd6" d="M-3 0v-12h3v-6h6v9H3v6H0v3Z"/>
+          <path fill="#c9fff0" d="M-3 0h-6v-3h-6v-3h-3v-6h9v3h3v3h3Z"/>
+          <path fill="#f4fff4" d="M-18 -12h6v3h-6ZM0 -18h3v6H0Z"/>
+        </g>
+      </g>
+      <g fill="#ffea97">
+        <path d="M-30 -20h3v4h4v3h-4v4h-3v-4h-4v-3h4Z" style="animation:glint 1.8s infinite"/>
+        <path d="M-51 14h3v3h3v3h-3v3h-3v-3h-3v-3h3Z" style="animation:glint 2.1s -.7s infinite"/>
+      </g>
     </g>""")
     return grid
 
@@ -166,23 +187,26 @@ def overview(user, repos):
     if len(days) < 360 or total != sum(d["contributionCount"] for d in days):
         raise ValueError("Incomplete contribution calendar")
     updated = date.fromisoformat(days[-1]["date"]).strftime("%d %b %Y")
-    body = ['<g transform="translate(47 53)">']
-    for j, h in enumerate((14, 26, 38, 20, 30, 12)):
-        body.append(f'<rect x="{j*8}" y="{-h/2}" width="5" height="{h}" rx="2" '
-                    f'fill="{COLORS[0]}" style="animation:bars {1+j*.13}s ease-in-out infinite alternate"/>')
-    body.extend(["</g>", headline(112, 64, "GitHub activity"),
-                 label(1153, 62, "Past year  /  " + updated, 22, MUTED, anchor="end", mono=True)])
+    body = ['''<g transform="translate(67 73)">
+      <g style="animation:sprout 2.5s ease-in-out infinite alternate">
+        <path fill="#58b389" d="M-4 0v-16h-4v-4h-4v-4h8v4h4v-8h4v12H0V0Z"/>
+        <path fill="#8ff6be" d="M-4 -16h-12v-4h-4v-4h-4v-8h12v4h4v4h4Z"/>
+        <path fill="#bbde83" d="M0 -24v-8h4v-4h4v-4h16v8h-4v4h-4v4Z"/>
+        <path fill="#58b389" d="M-4 -16h-4v-4h-4v-4h4v4h4ZM4 -24v-4h4v-4h4v4H8v4Z"/>
+      </g>
+    </g>''', headline(112, 64, "GitHub activity"),
+            label(1153, 62, "Past year  /  " + updated, 22, MUTED, anchor="end", mono=True)]
     cells = [(total, "Contributions"), (activity["totalCommitContributions"], "Commits"),
              (sum(1 for day in days if day["contributionCount"]), "Active days"),
              (current, "Current streak"), (best, "Best streak")]
     for i, (num, title) in enumerate(cells):
         x = 154 + i*223
         if i:
-            body.append(f'<path d="M{x-111} 102v76" stroke="#344163" stroke-width="2"/>')
+            body.append(f'<path d="M{x-111} 102v76" stroke="#305548" stroke-width="2"/>')
         body.append(label(x, 142, f"{num:,}", 52, COLORS[i], 700, "middle"))
         body.append(label(x, 178, title, 23, INK, anchor="middle"))
     body.extend(contribution_map(weeks))
-    body.append('<path d="M47 434H1153" stroke="#354166" stroke-width="2"/>')
+    body.append('<path d="M47 434H1153" stroke="#305548" stroke-width="2"/>')
     n, mix = language_mix(repos)
     body.extend((headline(47, 494, "Primary languages"),
                  label(1153, 494, f"By project  /  {n} classified", 22, MUTED, anchor="end", mono=True)))
@@ -232,7 +256,7 @@ def detail_card(sections):
             x = 154 + i * 223
             body.append(label(x, y+65, f"{value:,}", 43, COLORS[i], 700, "middle"))
             body.append(label(x, y+105, title, 23, INK, anchor="middle"))
-    body.append('<path d="M47 201H1153" stroke="#354166" stroke-width="2"/>')
+    body.append('<path d="M47 201H1153" stroke="#305548" stroke-width="2"/>')
     return panel("Repository totals and contribution details", 388, body)
 
 
@@ -263,13 +287,13 @@ def index_page(user, repos, sections):
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Md Sahil · GitHub activity</title>
 <style>
-body{{font:1rem/1.6 system-ui,sans-serif;color:#ecf2ff;background:#080e24;margin:0 auto;
-max-width:950px;padding:clamp(16px,4vw,46px)}}a{{color:#62ede0}}img{{width:100%;display:block}}
+body{{font:1rem/1.6 system-ui,sans-serif;color:{INK};background:#081f20;margin:0 auto;
+max-width:950px;padding:clamp(16px,4vw,46px)}}a{{color:#8ff6be}}img{{width:100%;display:block}}
 main{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:18px;margin:24px 0}}
-section{{background:#121b3c;border-radius:14px;padding:10px 25px}}
-h1{{font-size:1.8rem;margin:15px 0 0}}h2{{font-size:1.12rem;color:#a4dfff}}
-dl{{display:grid;grid-template-columns:1fr auto;gap:6px}}dd{{text-align:right;font-weight:650;color:#72eee3}}
-p{{color:#c5cfee}}nav{{margin:0 0 16px}}
+section{{background:#102f2a;border-radius:14px;padding:10px 25px}}
+h1{{font-size:1.8rem;margin:15px 0 0}}h2{{font-size:1.12rem;color:#ffd47a}}
+dl{{display:grid;grid-template-columns:1fr auto;gap:6px}}dd{{text-align:right;font-weight:650;color:#8ff6be}}
+p{{color:{MUTED}}}nav{{margin:0 0 16px}}
 </style>
 <nav><a href="https://github.com/{LOGIN}">← @{LOGIN} on GitHub</a></nav>
 <img src="activity.svg" alt="Animated contribution calendar and language mix. Full figures follow.">
