@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="234" viewBox="0 0 380 234">
+<title>Orbit Explorer • Three.js</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+@keyframes pulse{0%,100%{opacity:.28}50%{opacity:1}}
+@keyframes beats{0%,46%,100%{transform:scaleY(1)}51%,96%{transform:scaleY(.34)}}
+@keyframes flip{0%,46%,100%{opacity:1}51%,96%{opacity:0}}
+@keyframes vibration{0%,15%,36%,100%{transform:translateX(0)}19%,27%{transform:translateX(-4px)}23%,31%{transform:translateX(4px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes wave{0%,100%{transform:scaleY(.26)}55%{transform:scaleY(1)}}
+@keyframes sweep{0%,8%{transform:translateX(0);opacity:0}14%,85%{opacity:1}92%,100%{transform:translateX(266px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.shine{animation:pulse 2.9s ease-in-out infinite}
+</style><defs><clipPath id="bg"><rect width="380" height="234" rx="22"/></clipPath>
+<radialGradient id="lit" >
+<stop offset="0%" stop-color="#5840ce" stop-opacity=".8"/>
+<stop offset="100%" stop-color="#5840ce" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="orb" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#ffdb9f" stop-opacity="1"/>
+<stop offset="26%" stop-color="#ff976d" stop-opacity="1"/>
+<stop offset="59%" stop-color="#ff806f" stop-opacity="1"/>
+<stop offset="100%" stop-color="#e2536b" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="orb2" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#9cf7fe" stop-opacity="1"/>
+<stop offset="100%" stop-color="#196bf0" stop-opacity="1"/>
+</linearGradient>
+</defs><g clip-path="url(#bg)">
+<rect x="0" y="0" width="380" height="234" fill="#0b112c" />
+<ellipse cx="190" cy="61" rx="269" ry="130" fill="url(#lit)"/>
+<path d="M332 58h2v2h-2ZM42 45h1v1h-1ZM347 52h2v2h-2ZM22 6h1v1h-1ZM11 31h1v1h-1ZM165 90h1v1h-1ZM108 110h3v3h-3ZM153 30h2v2h-2ZM9 10h1v1h-1ZM336 8h2v2h-2ZM137 81h3v3h-3ZM204 120h2v2h-2ZM44 99h1v1h-1ZM257 21h2v2h-2ZM100 59h2v2h-2ZM90 12h1v1h-1ZM195 71h3v3h-3Z" fill="#ceecff" opacity="0.48"/>
+<path d="M205 110h1v1h-1ZM101 47h1v1h-1ZM212 34h3v3h-3ZM38 21h1v1h-1ZM118 51h2v2h-2ZM238 64h2v2h-2ZM203 58h2v2h-2ZM352 0h2v2h-2Z" fill="#ceecff" opacity="0.24"/>
+<path d="M321 20h2v2h-2ZM1 116h2v2h-2ZM328 75h2v2h-2ZM16 90h2v2h-2ZM165 122h2v2h-2ZM261 76h2v2h-2ZM150 31h2v2h-2Z" fill="#ceecff" opacity="0.60"/>
+<path d="M75 32h3v3h-3ZM357 40h1v1h-1ZM301 20h1v1h-1ZM330 80h1v1h-1ZM28 72h1v1h-1ZM62 114h1v1h-1ZM58 70h2v2h-2ZM96 111h2v2h-2Z" fill="#ceecff" opacity="0.12"/>
+<path d="M84 12h2v2h-2ZM283 62h2v2h-2ZM270 50h3v3h-3ZM22 106h3v3h-3ZM292 79h1v1h-1ZM220 47h2v2h-2ZM373 70h2v2h-2Z" fill="#ceecff" opacity="0.36"/>
+<path d="M282 24h3v3h-3ZM65 16h2v2h-2ZM46 81h3v3h-3ZM210 65h2v2h-2ZM102 19h2v2h-2ZM63 73h3v3h-3ZM248 71h2v2h-2ZM361 99h1v1h-1ZM328 78h2v2h-2ZM328 63h1v1h-1ZM272 38h3v3h-3ZM89 9h2v2h-2ZM286 17h1v1h-1ZM45 110h2v2h-2Z" fill="#ceecff" opacity="0.72"/>
+<g transform="translate(41 33) scale(0.85)">
+<path d="M-1-7H1V-3H2V-1H6V1H2V3H1V7H-1V3H-2V1H-6V-1H-2V-3H-1Z" fill="#ada4ff" class="shine" style="animation-delay:-2.0s"/>
+</g>
+<g transform="translate(331 110) scale(0.92)">
+<path d="M-1-7H1V-3H2V-1H6V1H2V3H1V7H-1V3H-2V1H-6V-1H-2V-3H-1Z" fill="#ada4ff" class="shine" style="animation-delay:-2.0s"/>
+</g>
+<path d="M327 49l25-25m-22 0h22v22" fill="none" stroke="#ada4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(190 76) rotate(-12)">
+<ellipse rx="55" ry="18.700000000000003" fill="none" stroke="#b9bdfd" stroke-opacity=".58" stroke-width="1.5"/>
+<style>@keyframes planet0 {
+0.0%{transform:translate(48.5px,8.8px)}
+2.5%{transform:translate(43.9px,11.3px)}
+5.0%{transform:translate(38.2px,13.5px)}
+7.5%{transform:translate(31.5px,15.3px)}
+10.0%{transform:translate(24.0px,16.8px)}
+12.5%{transform:translate(16.0px,17.9px)}
+15.0%{transform:translate(7.6px,18.5px)}
+17.5%{transform:translate(-1.0px,18.7px)}
+20.0%{transform:translate(-9.6px,18.4px)}
+22.5%{transform:translate(-18.0px,17.7px)}
+25.0%{transform:translate(-25.9px,16.5px)}
+27.5%{transform:translate(-33.2px,14.9px)}
+30.0%{transform:translate(-39.6px,13.0px)}
+32.5%{transform:translate(-45.1px,10.7px)}
+35.0%{transform:translate(-49.5px,8.2px)}
+37.5%{transform:translate(-52.6px,5.4px)}
+40.0%{transform:translate(-54.5px,2.6px)}
+42.5%{transform:translate(-55.0px,-0.4px)}
+45.0%{transform:translate(-54.2px,-3.3px)}
+47.5%{transform:translate(-52.0px,-6.1px)}
+50.0%{transform:translate(-48.5px,-8.8px)}
+52.5%{transform:translate(-43.9px,-11.3px)}
+55.0%{transform:translate(-38.2px,-13.5px)}
+57.5%{transform:translate(-31.5px,-15.3px)}
+60.0%{transform:translate(-24.0px,-16.8px)}
+62.5%{transform:translate(-16.0px,-17.9px)}
+65.0%{transform:translate(-7.6px,-18.5px)}
+67.5%{transform:translate(1.0px,-18.7px)}
+70.0%{transform:translate(9.6px,-18.4px)}
+72.5%{transform:translate(18.0px,-17.7px)}
+75.0%{transform:translate(25.9px,-16.5px)}
+77.5%{transform:translate(33.2px,-14.9px)}
+80.0%{transform:translate(39.6px,-13.0px)}
+82.5%{transform:translate(45.1px,-10.7px)}
+85.0%{transform:translate(49.5px,-8.2px)}
+87.5%{transform:translate(52.6px,-5.4px)}
+90.0%{transform:translate(54.5px,-2.6px)}
+92.5%{transform:translate(55.0px,0.4px)}
+95.0%{transform:translate(54.2px,3.3px)}
+97.5%{transform:translate(52.0px,6.1px)}
+100.0%{transform:translate(48.5px,8.8px)}
+}</style>
+<circle cx="0" cy="0" r="7" fill="#ffe898" transform="translate(48.5 8.8)" style="animation:planet0 6s linear infinite"/>
+<ellipse rx="90" ry="30.6" fill="none" stroke="#b9bdfd" stroke-opacity=".58" stroke-width="1.5"/>
+<style>@keyframes planet1 {
+0.0%{transform:translate(-80.7px,-13.5px)}
+2.5%{transform:translate(-73.5px,-17.7px)}
+5.0%{transform:translate(-64.5px,-21.4px)}
+7.5%{transform:translate(-53.8px,-24.5px)}
+10.0%{transform:translate(-41.9px,-27.1px)}
+12.5%{transform:translate(-28.9px,-29.0px)}
+15.0%{transform:translate(-15.2px,-30.2px)}
+17.5%{transform:translate(-1.2px,-30.6px)}
+20.0%{transform:translate(12.9px,-30.3px)}
+22.5%{transform:translate(26.7px,-29.2px)}
+25.0%{transform:translate(39.8px,-27.4px)}
+27.5%{transform:translate(52.0px,-25.0px)}
+30.0%{transform:translate(62.8px,-21.9px)}
+32.5%{transform:translate(72.1px,-18.3px)}
+35.0%{transform:translate(79.7px,-14.2px)}
+37.5%{transform:translate(85.2px,-9.8px)}
+40.0%{transform:translate(88.7px,-5.2px)}
+42.5%{transform:translate(90.0px,-0.4px)}
+45.0%{transform:translate(89.1px,4.4px)}
+47.5%{transform:translate(85.9px,9.1px)}
+50.0%{transform:translate(80.7px,13.5px)}
+52.5%{transform:translate(73.5px,17.7px)}
+55.0%{transform:translate(64.5px,21.4px)}
+57.5%{transform:translate(53.8px,24.5px)}
+60.0%{transform:translate(41.9px,27.1px)}
+62.5%{transform:translate(28.9px,29.0px)}
+65.0%{transform:translate(15.2px,30.2px)}
+67.5%{transform:translate(1.2px,30.6px)}
+70.0%{transform:translate(-12.9px,30.3px)}
+72.5%{transform:translate(-26.7px,29.2px)}
+75.0%{transform:translate(-39.8px,27.4px)}
+77.5%{transform:translate(-52.0px,25.0px)}
+80.0%{transform:translate(-62.8px,21.9px)}
+82.5%{transform:translate(-72.1px,18.3px)}
+85.0%{transform:translate(-79.7px,14.2px)}
+87.5%{transform:translate(-85.2px,9.8px)}
+90.0%{transform:translate(-88.7px,5.2px)}
+92.5%{transform:translate(-90.0px,0.4px)}
+95.0%{transform:translate(-89.1px,-4.4px)}
+97.5%{transform:translate(-85.9px,-9.1px)}
+100.0%{transform:translate(-80.7px,-13.5px)}
+}</style>
+<circle cx="0" cy="0" r="11" fill="url(#orb2)" transform="translate(-80.7 -13.5)" style="animation:planet1 12s linear infinite"/>
+<ellipse rx="134" ry="45.56" fill="none" stroke="#b9bdfd" stroke-opacity=".58" stroke-width="1.5"/>
+<style>@keyframes planet2 {
+0.0%{transform:translate(124.3px,-17.0px)}
+2.5%{transform:translate(130.6px,-10.2px)}
+5.0%{transform:translate(133.7px,-3.1px)}
+7.5%{transform:translate(133.5px,4.0px)}
+10.0%{transform:translate(130.0px,11.1px)}
+12.5%{transform:translate(123.3px,17.8px)}
+15.0%{transform:translate(113.6px,24.2px)}
+17.5%{transform:translate(101.1px,29.9px)}
+20.0%{transform:translate(86.1px,34.9px)}
+22.5%{transform:translate(68.9px,39.1px)}
+25.0%{transform:translate(50.1px,42.3px)}
+27.5%{transform:translate(30.0px,44.4px)}
+30.0%{transform:translate(9.2px,45.5px)}
+32.5%{transform:translate(-11.8px,45.4px)}
+35.0%{transform:translate(-32.5px,44.2px)}
+37.5%{transform:translate(-52.5px,41.9px)}
+40.0%{transform:translate(-71.1px,38.6px)}
+42.5%{transform:translate(-88.0px,34.4px)}
+45.0%{transform:translate(-102.7px,29.3px)}
+47.5%{transform:translate(-114.9px,23.4px)}
+50.0%{transform:translate(-124.3px,17.0px)}
+52.5%{transform:translate(-130.6px,10.2px)}
+55.0%{transform:translate(-133.7px,3.1px)}
+57.5%{transform:translate(-133.5px,-4.0px)}
+60.0%{transform:translate(-130.0px,-11.1px)}
+62.5%{transform:translate(-123.3px,-17.8px)}
+65.0%{transform:translate(-113.6px,-24.2px)}
+67.5%{transform:translate(-101.1px,-29.9px)}
+70.0%{transform:translate(-86.1px,-34.9px)}
+72.5%{transform:translate(-68.9px,-39.1px)}
+75.0%{transform:translate(-50.1px,-42.3px)}
+77.5%{transform:translate(-30.0px,-44.4px)}
+80.0%{transform:translate(-9.2px,-45.5px)}
+82.5%{transform:translate(11.8px,-45.4px)}
+85.0%{transform:translate(32.5px,-44.2px)}
+87.5%{transform:translate(52.5px,-41.9px)}
+90.0%{transform:translate(71.1px,-38.6px)}
+92.5%{transform:translate(88.0px,-34.4px)}
+95.0%{transform:translate(102.7px,-29.3px)}
+97.5%{transform:translate(114.9px,-23.4px)}
+100.0%{transform:translate(124.3px,-17.0px)}
+}</style>
+<circle cx="0" cy="0" r="6" fill="#cbacff" transform="translate(124.3 -17.0)" style="animation:planet2 18s linear infinite"/>
+</g>
+<circle cx="190" cy="76" r="29" fill="url(#orb)" />
+<circle cx="190" cy="76" r="34" fill="#ffbc7c" opacity=".22" class="shine"/>
+<text x="190" y="169" fill="#f7f6ff" font-size="34" text-anchor="middle" font-weight="700">Orbit Explorer</text>
+<text x="190" y="209" fill="#ada4ff" font-size="25" text-anchor="middle" font-weight="500">Three.js</text>
+</g>
+</svg>

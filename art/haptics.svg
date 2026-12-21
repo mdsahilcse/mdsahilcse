@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="234" viewBox="0 0 380 234">
+<title>HapticLang • Flutter</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+@keyframes pulse{0%,100%{opacity:.28}50%{opacity:1}}
+@keyframes beats{0%,46%,100%{transform:scaleY(1)}51%,96%{transform:scaleY(.34)}}
+@keyframes flip{0%,46%,100%{opacity:1}51%,96%{opacity:0}}
+@keyframes vibration{0%,15%,36%,100%{transform:translateX(0)}19%,27%{transform:translateX(-4px)}23%,31%{transform:translateX(4px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes wave{0%,100%{transform:scaleY(.26)}55%{transform:scaleY(1)}}
+@keyframes sweep{0%,8%{transform:translateX(0);opacity:0}14%,85%{opacity:1}92%,100%{transform:translateX(266px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.shine{animation:pulse 2.9s ease-in-out infinite}
+</style><defs><clipPath id="bg"><rect width="380" height="234" rx="22"/></clipPath>
+<radialGradient id="lit" >
+<stop offset="0%" stop-color="#087b83" stop-opacity=".8"/>
+<stop offset="100%" stop-color="#087b83" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="orb" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#ffdb9f" stop-opacity="1"/>
+<stop offset="26%" stop-color="#ff976d" stop-opacity="1"/>
+<stop offset="59%" stop-color="#ff806f" stop-opacity="1"/>
+<stop offset="100%" stop-color="#e2536b" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="orb2" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#9cf7fe" stop-opacity="1"/>
+<stop offset="100%" stop-color="#196bf0" stop-opacity="1"/>
+</linearGradient>
+</defs><g clip-path="url(#bg)">
+<rect x="0" y="0" width="380" height="234" fill="#0b112c" />
+<ellipse cx="190" cy="61" rx="269" ry="130" fill="url(#lit)"/>
+<path d="M134 16h1v1h-1ZM227 121h1v1h-1ZM100 0h1v1h-1ZM94 81h2v2h-2ZM98 58h1v1h-1ZM36 99h2v2h-2ZM140 58h2v2h-2ZM191 122h3v3h-3ZM149 112h3v3h-3ZM121 37h1v1h-1Z" fill="#ceecff" opacity="0.36"/>
+<path d="M289 72h2v2h-2ZM299 21h1v1h-1ZM364 97h1v1h-1ZM96 81h2v2h-2ZM153 108h1v1h-1ZM29 34h2v2h-2ZM317 54h3v3h-3ZM299 104h1v1h-1ZM159 114h3v3h-3ZM175 47h1v1h-1ZM304 72h2v2h-2ZM365 62h1v1h-1Z" fill="#ceecff" opacity="0.48"/>
+<path d="M316 63h1v1h-1ZM370 3h2v2h-2ZM321 48h1v1h-1ZM158 25h2v2h-2ZM177 120h1v1h-1ZM358 85h2v2h-2ZM270 53h3v3h-3ZM142 111h2v2h-2ZM149 54h2v2h-2Z" fill="#ceecff" opacity="0.12"/>
+<path d="M343 65h1v1h-1ZM275 48h2v2h-2ZM294 19h1v1h-1ZM310 96h3v3h-3ZM330 103h1v1h-1ZM330 76h1v1h-1ZM339 65h2v2h-2ZM299 111h2v2h-2ZM308 58h2v2h-2ZM126 28h2v2h-2ZM74 49h2v2h-2ZM178 101h2v2h-2Z" fill="#ceecff" opacity="0.72"/>
+<path d="M250 31h2v2h-2ZM109 26h2v2h-2ZM76 51h2v2h-2ZM17 12h3v3h-3ZM50 99h3v3h-3ZM96 49h2v2h-2ZM159 113h2v2h-2ZM13 91h3v3h-3Z" fill="#ceecff" opacity="0.24"/>
+<path d="M181 116h2v2h-2ZM317 42h2v2h-2ZM275 29h2v2h-2ZM356 112h3v3h-3ZM350 7h2v2h-2ZM8 78h1v1h-1ZM103 59h2v2h-2ZM252 122h2v2h-2ZM186 68h2v2h-2ZM215 64h1v1h-1Z" fill="#ceecff" opacity="0.60"/>
+<g transform="translate(41 33) scale(0.85)">
+<path d="M-1-7H1V-3H2V-1H6V1H2V3H1V7H-1V3H-2V1H-6V-1H-2V-3H-1Z" fill="#6bf3dc" class="shine" style="animation-delay:-2.1s"/>
+</g>
+<g transform="translate(331 110) scale(0.92)">
+<path d="M-1-7H1V-3H2V-1H6V1H2V3H1V7H-1V3H-2V1H-6V-1H-2V-3H-1Z" fill="#6bf3dc" class="shine" style="animation-delay:-0.0s"/>
+</g>
+<path d="M327 49l25-25m-22 0h22v22" fill="none" stroke="#6bf3dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(86 75)">
+<g style="animation:vibration 2s infinite">
+<rect x="-28" y="-47" width="56" height="94" fill="#091636" rx="10" stroke="#6bf3dc" stroke-width="4"/>
+<rect x="-11" y="-41" width="22" height="4" fill="#6bf3dc" rx="2"/>
+<rect x="-8" y="38" width="16" height="3" fill="#6bf3dc" rx="1.5"/>
+<text text-anchor="middle" y="14" font-size="40" font-weight="700" fill="#fff" opacity="1" style="animation:flip 4s 0s infinite">A</text>
+<text text-anchor="middle" y="14" font-size="40" font-weight="700" fill="#fff" opacity="0" style="animation:flip 4s -2s infinite">B</text>
+</g>
+</g>
+<g transform="translate(149 75)">
+<rect x="0" y="-11.0" width="12" height="22" fill="#6bf3dc"  rx="6" style=""/>
+<rect x="21" y="-33.0" width="12" height="66" fill="#6bf3dc"  rx="6" style=""/>
+<rect x="42" y="-11.0" width="12" height="22" fill="#6bf3dc"  rx="6" style=""/>
+<rect x="63" y="-11.0" width="12" height="22" fill="#6bf3dc"  rx="6" style=""/>
+<rect x="84" y="-11.0" width="12" height="22" fill="#6bf3dc"  rx="6" style=""/>
+<rect x="105" y="-11.0" width="12" height="22" fill="#6bf3dc"  rx="6" style=""/>
+<rect x="126" y="-33.0" width="12" height="66" fill="#6bf3dc" transform="scale(1 .34)" rx="6" style="animation:beats 4s -2s infinite"/>
+<rect x="147" y="-33.0" width="12" height="66" fill="#6bf3dc"  rx="6" style="animation:beats 4s 0s infinite"/>
+</g>
+<text x="190" y="169" fill="#f7f6ff" font-size="34" text-anchor="middle" font-weight="700">HapticLang</text>
+<text x="190" y="209" fill="#6bf3dc" font-size="25" text-anchor="middle" font-weight="500">Flutter</text>
+</g>
+</svg>
