@@ -1,10 +1,13 @@
 """Render public GitHub data as standalone, script-free artwork for the README."""
 
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from html import escape
 from pathlib import Path
+import argparse
 import json
+import os
 import subprocess
 import xml.etree.ElementTree as ET
 
@@ -15,11 +18,11 @@ INK = "#f4fff4"
 MUTED = "#bad8ca"
 MONO = "SFMono-Regular,Consolas,'Liberation Mono',monospace"
 QUERY = """
-query ($login: String!, $cursor: String) {
+query ($login: String!, $cursor: String, $start: DateTime!, $end: DateTime!) {
   user(login: $login) {
     followers { totalCount }
     following { totalCount }
-    contributionsCollection {
+    contributionsCollection(from: $start, to: $end) {
       totalCommitContributions totalPullRequestContributions
       totalPullRequestReviewContributions totalIssueContributions
       contributionCalendar {
@@ -36,12 +39,14 @@ query ($login: String!, $cursor: String) {
 """
 
 
-def github():
+def github(day):
     """Use only the access afforded by the Pages workflow's read-only token."""
+    start = day - timedelta(days=365)
     repos = []
     cursor = None
     while True:
-        cmd = ["gh", "api", "graphql", "-f", "query=" + QUERY, "-f", "login=" + LOGIN]
+        cmd = ["gh", "api", "graphql", "-f", "query=" + QUERY, "-f", "login=" + LOGIN,
+               "-f", f"start={start}T00:00:00Z", "-f", f"end={day}T23:59:59Z"]
         if cursor:
             cmd.extend(("-f", "cursor=" + cursor))
         result = json.loads(subprocess.check_output(cmd, text=True, timeout=45))
@@ -53,6 +58,19 @@ def github():
         if not conn["pageInfo"]["hasNextPage"]:
             return user, repos
         cursor = conn["pageInfo"]["endCursor"]
+
+
+def add_commits(user, day, count):
+    """Combine disjoint sources. Private contributions can also include non-commit activity."""
+    c = user["contributionsCollection"]
+    weeks = c["contributionCalendar"]["weeks"]
+    first = weeks[0]["contributionDays"][0]["date"]
+    last = weeks[-1]["contributionDays"][-1]["date"]
+    if first != str(day - timedelta(days=365)) or last != str(day):
+        raise ValueError("Commit and contribution windows differ")
+    if count < 0:
+        raise ValueError("Invalid additional commit count")
+    c["displayCommits"] = c["totalCommitContributions"] + count
 
 
 def streaks(days):
@@ -196,7 +214,7 @@ def overview(user, repos):
       </g>
     </g>''', headline(112, 64, "GitHub activity"),
             label(1153, 62, "Past year  /  " + updated, 22, MUTED, anchor="end", mono=True)]
-    cells = [(total, "Contributions"), (activity["totalCommitContributions"], "Commits"),
+    cells = [(total, "Contributions"), (activity["displayCommits"], "Commits"),
              (sum(1 for day in days if day["contributionCount"]), "Active days"),
              (current, "Current streak"), (best, "Best streak")]
     for i, (num, title) in enumerate(cells):
@@ -270,7 +288,7 @@ def index_page(user, repos, sections):
     tables = [
         ("Activity over the past year", [
             ("Contributions", calendar["totalContributions"]),
-            ("Commits", c["totalCommitContributions"]),
+            ("Commits", c["displayCommits"]),
             ("Days with contributions", sum(d["contributionCount"] > 0 for d in days)),
             ("Current streak in days", current), ("Longest streak in days", best),
         ]),
@@ -298,8 +316,10 @@ p{{color:{MUTED}}}nav{{margin:0 0 16px}}
 <nav><a href="https://github.com/{LOGIN}">← @{LOGIN} on GitHub</a></nav>
 <img src="activity.svg" alt="Animated contribution calendar and language mix. Full figures follow.">
 <h1>Md Sahil · GitHub stats</h1>
-<p>{days[0]["date"]} to {days[-1]["date"]} · Updated daily from the GitHub API</p>
+<p>{days[0]["date"]} to {days[-1]["date"]} · Refreshed throughout the day · India Standard Time</p>
 <main>{''.join(body)}</main>
+<p>Commits include my public GitHub commits and my commits to one private repository,
+including automated updates. Contributions also cover other activity such as creating repositories.</p>
 <p>The chart counts each of my {n} public projects with a detected primary language once.
 It excludes forks and this profile. Streaks count consecutive days with contributions in the period shown.
 Best day and last 30 days count contributions.</p>
@@ -308,7 +328,14 @@ Best day and last 30 days count contributions.</p>
 
 
 if __name__ == "__main__":
-    user, repos = github()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--count-file", type=Path, required=True, help="Rolling count from the read-only step")
+    args = parser.parse_args()
+    day = (date.fromisoformat(os.environ["STATS_DAY"]) if "STATS_DAY" in os.environ
+           else datetime.now(ZoneInfo("Asia/Kolkata")).date())
+    count = int(args.count_file.read_text().strip())
+    user, repos = github(day)
+    add_commits(user, day, count)
     sections = more_stats(user, repos)
     OUT.mkdir(exist_ok=True)
     for name, svg in [("activity", overview(user, repos)), ("more", detail_card(sections))]:

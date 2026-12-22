@@ -12,12 +12,12 @@ I’m looking forward to building more projects, sharing what I learn, and meeti
 
 **[HapticLang](https://github.com/mdsahilcse/HapticLang)** turns directions and messages into vibrations. **[Narrator Studio](https://github.com/mdsahilcse/narrator-studio)** cleans up voice recordings and syncs captions offline. **[Polar Command Center](https://github.com/mdsahilcse/Polar_Command_Center)** tracks people, cargo, and supplies on polar expeditions.
 
-<a href="https://mdsahilcse.github.io/mdsahilcse/"><img width="100%" src="https://mdsahilcse.github.io/mdsahilcse/activity.svg?theme=forest" alt="GitHub activity, contributions, commits, streaks and languages by project. Open the accessible stats page for all figures."></a>
+<a href="https://mdsahilcse.github.io/mdsahilcse/"><img width="100%" src="https://mdsahilcse.github.io/mdsahilcse/activity.svg?theme=forest-v2" alt="GitHub activity, contributions, commits, streaks and languages by project. Open the accessible stats page for all figures."></a>
 
 <details>
 <summary><strong>More stats</strong> · Repositories, stars, forks, followers, pull requests, issues and reviews</summary>
 <br>
-<a href="https://mdsahilcse.github.io/mdsahilcse/"><img width="100%" src="https://mdsahilcse.github.io/mdsahilcse/more.svg?theme=forest" alt="Repository and contribution breakdown. Open the stats page for the full figures."></a>
+<a href="https://mdsahilcse.github.io/mdsahilcse/"><img width="100%" src="https://mdsahilcse.github.io/mdsahilcse/more.svg?theme=forest-v2" alt="Repository and contribution breakdown. Open the stats page for the full figures."></a>
 </details>
 
 <p align="center">

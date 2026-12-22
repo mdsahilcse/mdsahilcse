@@ -3,7 +3,8 @@ name: Refresh GitHub stats
 on:
   workflow_dispatch:
   schedule:
-    - cron: '47 12 * * *'
+    # Refresh throughout the day, including after both journal windows.
+    - cron: '47 1,5,9,12,16,20 * * *'
   push:
     branches: [main]
     paths:
@@ -22,14 +23,47 @@ jobs:
     if: github.repository == 'mdsahilcse/mdsahilcse' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    environment:
+      name: activity-stats
+      deployment: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Count additional commits without checking out files
+        shell: bash
+        env:
+          SOURCE: ${{ secrets.METRICS_GIT_SOURCE }}
+          READER: ${{ secrets.METRICS_GIT_READER }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          cd "$tmp"
+          [[ "$SOURCE" =~ ^mdsahilcse/[A-Za-z0-9_.-]+$ && -n "$READER" ]]
+          printf '%s\n' "$READER" > reader
+          unset READER
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > hosts
+          export GIT_SSH_COMMAND="ssh -F /dev/null -o BatchMode=yes -o IdentitiesOnly=yes -i $tmp/reader -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$tmp/hosts"
+          git init -q --bare metadata.git
+          if ! git -C metadata.git fetch -q --filter=tree:0 --no-tags --no-recurse-submodules \
+              "git@github.com:$SOURCE.git" refs/heads/main 2>fetch.log; then
+            echo "::error::Could not refresh commit metadata. Keeping the last successful chart."
+            exit 1
+          fi
+          # Keep only the number of matching commits in the same rolling period as the chart.
+          last=$(TZ=Asia/Kolkata date +%F)
+          first=$(date -u -d "$last -365 days" +%F)
+          git -C metadata.git log FETCH_HEAD --format=%as --fixed-strings \
+            --author='<233046488+mdsahilcse@users.noreply.github.com>' |
+            awk -v start="$first" -v end="$last" '$1 >= start && $1 <= end {n++} END {print n+0}' \
+            > "$RUNNER_TEMP/extra-count"
+          echo "STATS_DAY=$last" >> "$GITHUB_ENV"
       - name: Render activity and language charts
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/dashboard.py
+        run: python3 scripts/dashboard.py --count-file "$RUNNER_TEMP/extra-count"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
